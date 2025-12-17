@@ -7,16 +7,24 @@ function App() {
     const response = await fetch(url);
     const obj = await response.json();
     return obj
-
   }
+
   async function getChefBirthday(id) {
-    const recipe = await fetchJson(`https://dummyjson.com/recipes/${id}`)
+    let recipe
+
+    try{
+      recipe = await fetchJson(`https://dummyjson.com/recipes/${id}`)
+    }catch(error){
+      throw new Error (`Non posso recuperare la ricetta con id ${id}`)
+    }
+
+    
     const chef = await fetchJson(`https://dummyjson.com/users/${recipe.userId}`)
     return chef.birthDate
   }
 
   
-  getChefBirthday(1)
+  getChefBirthday(2)
   .then(birthday => console.log("Data di nascita dello chef:", birthday))
   .catch(error => console.error("Errore:", error.message));
 
